@@ -661,7 +661,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
           .listen(_onOrientationChanged);
     }
 
-    if (!Accounts.heartbeat.isLogin || Pref.historyPause) {
+    if (!Accounts.canRecordHistory || Pref.historyPause) {
       enableHeart = false;
     }
 

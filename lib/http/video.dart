@@ -754,14 +754,31 @@ abstract final class VideoHttp {
     );
   }
 
+  static Future<void> _postHistory({
+    required String path,
+    required Map<String, dynamic> data,
+  }) async {
+    await Future.wait(
+      Accounts.historyAccounts.map(
+        (account) => Request().post(
+          path,
+          data: {...data, 'csrf': account.csrf},
+          options: Options(
+            extra: {'account': account},
+            contentType: Headers.formUrlEncodedContentType,
+          ),
+        ),
+      ),
+    );
+  }
+
   static Future<void> historyReport({
     required Object aid,
     required Object type,
   }) {
-    return Request().post(
-      Api.historyReport,
-      data: {'aid': aid, 'type': type, 'csrf': Accounts.heartbeat.csrf},
-      options: Options(contentType: Headers.formUrlEncodedContentType),
+    return _postHistory(
+      path: Api.historyReport,
+      data: {'aid': aid, 'type': type},
     );
   }
 
@@ -777,8 +794,8 @@ abstract final class VideoHttp {
     required VideoType videoType,
   }) {
     final isPugv = videoType == VideoType.pugv;
-    return Request().post(
-      Api.heartBeat,
+    return _postHistory(
+      path: Api.heartBeat,
       data: {
         if (isPugv) 'aid': ?aid else 'bvid': ?bvid,
         'cid': cid,
@@ -787,9 +804,7 @@ abstract final class VideoHttp {
         'type': videoType.type,
         'sub_type': ?subType,
         'played_time': progress,
-        'csrf': Accounts.heartbeat.csrf,
       },
-      options: Options(contentType: Headers.formUrlEncodedContentType),
     );
   }
 
@@ -798,15 +813,13 @@ abstract final class VideoHttp {
     required Object oid,
     required Object upperMid,
   }) {
-    return Request().post(
-      Api.mediaListHistory,
+    return _postHistory(
+      path: Api.mediaListHistory,
       data: {
         'desc': desc,
         'oid': oid,
         'upper_mid': upperMid,
-        'csrf': Accounts.heartbeat.csrf,
       },
-      options: Options(contentType: Headers.formUrlEncodedContentType),
     );
   }
 

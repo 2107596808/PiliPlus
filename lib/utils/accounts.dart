@@ -24,6 +24,19 @@ abstract final class Accounts {
     }
     return heartbeat;
   }
+
+  static List<Account> get historyAccounts {
+    final history = Accounts.history;
+    final video = Accounts.video;
+    return [
+      if (history.isLogin) history,
+      if (video.isLogin && (!history.isLogin || video.mid != history.mid))
+        video,
+    ];
+  }
+
+  static bool get canRecordHistory => historyAccounts.isNotEmpty;
+
   // static set main(Account account) => set(AccountType.main, account);
 
   static Future<void> init() async {

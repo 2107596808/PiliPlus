@@ -181,7 +181,7 @@ class ArticleController extends CommonDynController
     }
     if (isLoaded.value) {
       queryData();
-      if (Accounts.heartbeat.isLogin && !Pref.historyPause) {
+      if (Accounts.canRecordHistory && !Pref.historyPause) {
         VideoHttp.historyReport(aid: commentId, type: 5);
       }
     }
